@@ -34,4 +34,7 @@ Use this checklist to perform a self-audit before shipping any UI component, pag
 ## 4. Interaction, Responsiveness & Motion
 - [ ] **Tactile Feedback:** Do buttons and inputs provide immediate feedback on `:hover`, `:active`, and `:focus`?
 - [ ] **Motion Sensitivity:** Is `@media (prefers-reduced-motion: reduce)` respected across all animations and transitions?
+- [ ] **GPU-Composited Motion:** Do entrance and scroll-reveal animations animate only `transform` and `opacity` without layout thrashing?
+- [ ] **Dark Mode Control Parity:** Do all `<input>`, `<select>`, and `<textarea>` elements (including admin/editor modals) have explicit dark-mode contrast?
+- [ ] **Media Upload & Preview:** Do file uploaders show per-field loading states, inline previews (`<video>` and `<iframe>`), and safe touch-friendly triggers?
 - [ ] **Mobile & Tablet Reflow:** Does the interface adapt smoothly between 375px (mobile), 768px (tablet), and 1280px+ (desktop)?

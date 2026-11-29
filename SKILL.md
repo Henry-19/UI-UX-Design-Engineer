@@ -19,6 +19,11 @@ AI models frequently default to generic, uninspired design cliches: centered her
 - ❌ **No Washed-Out Contrast:** Never use low-contrast text (e.g. light gray `#94a3b8` on white or dark gray `#475569` on black). All text MUST meet WCAG AA (>= 4.5:1 for normal text, >= 3:1 for large text).
 - ❌ **No Card Soup:** Do not wrap every piece of content in identical rounded rectangular cards with subtle drop shadows. Use visual hierarchy, whitespace, border accents, and typography scale to organize information.
 - ❌ **No Missing States:** Never generate a screen that only handles the "sunny day" ideal state. Empty, loading, error, and partial states are mandatory.
+- ❌ **No Broken Dark-Mode Controls:** Never style `<input>`, `<select>`, or `<textarea>` with light-only defaults when dark mode is supported; every form control must declare explicit dark-surface, border, and text tokens.
+
+### 1.1 Editorial Split Hero & Living Surfaces (Preferred Over Centered Slop)
+- **Asymmetric Split Grid:** For landing/discovery headers, prefer an asymmetric 2-column split (e.g., `1fr 47%`) pairing a deep, high-contrast brand canvas (`radial-gradient` ambient glow + eyebrow pill + `clamp()` tight-tracked display headline with `letter-spacing: -0.04em` + `<em>` accent highlight) against rich domain photography or live interactive previews.
+- **Tactile Pill Actions:** Place secondary/upload actions (e.g., "Change Avatar", "Upload Video") as clean, pill-shaped buttons inline with their container rather than fragile `absolute -bottom-*` micro-links that clip on small viewports.
 
 ---
 
@@ -114,6 +119,8 @@ Every feature or view must explicitly account for all 5 states:
   - Small transforms (dropdowns, tooltips): `200ms cubic-bezier(0.16, 1, 0.3, 1)`
   - Modals / Drawers: `300ms cubic-bezier(0.16, 1, 0.3, 1)`
 - **Reduced Motion:** Always respect `@media (prefers-reduced-motion: reduce)` by falling back to instant opacity crossfades.
+- **Choreographed Entrance & Scroll-Reveal:** Stagger hero copy (`110ms`, `230ms`, `340ms`) and grid cards (`4n+2..4`), and use an `IntersectionObserver` hook with a `data-motion-seen` attribute so newly scrolled cards reveal once without re-triggering. Animate only GPU-composited `transform` and `opacity` properties.
+- **Media Upload & Preview UX:** When supporting file uploads (images/videos), pair URL inputs with direct file-picker buttons, per-field loading spinners, inline previews (supporting both `<video controls>` for uploaded files and `<iframe>` for embeds), and `onloadedmetadata` auto-extraction for media duration.
 
 ---
 
@@ -141,6 +148,19 @@ Before releasing or outputting frontend code, run through the following checklis
 | 6 | Keyboard & Focus | Is `:focus-visible` styled cleanly for all interactive controls? | [ ] |
 | 7 | Motion Sensitivity | Does it include `prefers-reduced-motion` fallbacks? | [ ] |
 | 8 | Responsive Integrity | Does it reflow cleanly across Mobile (375px), Tablet (768px), and Desktop (1280px)? | [ ] |
+
+### 7.1 Bounded Visual Critique & Taste Audit Loop
+Inspired by structured frontend critique methodologies (`impeccable` and `taste-skill`), run an explicit post-implementation visual/DOM critique when building user-facing screens—while strictly preventing runaway token burn:
+- **Pass Cap (Hard Limit = 2–3 Passes):** Run at most **2 critique-and-fix passes** (3 only for flagship landing pages). Never loop indefinitely chasing subjective micro-tweaks.
+- **Concrete Defect Rubric:** Score only verifiable defects: typography hierarchy collisions, contrast failures (< 4.5:1 / < 3:1), inconsistent spacing rhythm, missing 5-state coverage, broken dark-mode controls, and layout overflow on `375px` / `768px` / `1280px`.
+- **Independent Verification:** Pair rule-based self-checks with real browser inspection (rendered layout, hover/focus states, console zero-error check) rather than grading solely against the same prompt's rules.
+
+### 7.2 Project `DESIGN.md` Contract & Curated Reference Stack
+- **Upfront `DESIGN.md`:** For multi-screen apps or bespoke landing pages, create or load a concise project `DESIGN.md` (brand archetype, 3-tier color/type tokens, spacing rhythm, motion rules, banned patterns) before generating components so all screens stay visually coherent.
+- **Curated Reference & Component Ecosystems (Tool-Agnostic):**
+  - **Agent-Ready Design Systems:** `meta/astryx` (150+ accessible React components + CLI), `shadcn/ui`.
+  - **Bespoke Components & Motion:** `21st.dev`, `Motion Primitives`, `Aceternity UI`, `Magic UI`, `Anime.js`, `mapcn`.
+  - **Design Inspiration & Tokens:** `Component Gallery`, `Refero Styles`, `Minimal Gallery`, `Uiverse`.
 
 ---
 

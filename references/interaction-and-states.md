@@ -111,3 +111,57 @@ Always include media queries to respect user OS accessibility preferences:
   }
 }
 ```
+
+---
+
+## 3. Choreographed Motion, Scroll-Reveal & Media UX Patterns
+
+### 3.1 Staggered Entrance & Idempotent Scroll-Reveal
+Use `IntersectionObserver` to reveal newly loaded cards only once when they enter the viewport, skipping immediately if `prefers-reduced-motion: reduce` is active:
+```typescript
+export function useScrollReveal(selector: string, dependencyKey: string) {
+  useEffect(() => {
+    if (
+      typeof IntersectionObserver === 'undefined' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+
+    const items = document.querySelectorAll<HTMLElement>(`${selector}:not([data-motion-seen])`);
+    if (!items.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target as HTMLElement;
+          el.classList.remove('motion-pending');
+          el.dataset.motionSeen = 'true';
+          observer.unobserve(el);
+        });
+      },
+      { threshold: 0.1, rootMargin: '0px 0px 45px 0px' }
+    );
+
+    items.forEach((el) => {
+      el.classList.add('motion-pending');
+      observer.observe(el);
+    });
+
+    return () => {
+      observer.disconnect();
+      items.forEach((el) => el.classList.remove('motion-pending'));
+    };
+  }, [selector, dependencyKey]);
+}
+```
+
+### 3.2 Editorial Split Hero & GPU-Composited Ambient Motion
+- **Fluid Display Typography:** Use `clamp(2.25rem, 3.5vw, 3.5rem)` with tight negative tracking (`letter-spacing: -0.04em`) and `line-height: 1.13` for hero headlines.
+- **Living Media Depth:** Combine subtle Ken Burns drift (`scale(1.05)` to `scale(1.15)` over `10s`) with a low-opacity diagonal light sweep (`pointer-events: none`) and a floating glassmorphic caption pill (`backdrop-filter: blur(...)`) anchored inside the media frame.
+
+### 3.3 Media Upload & Dark Mode Control Parity
+- **Dual-Source Media Playback:** Always support both direct uploaded media (`<video controls>` for `.mp4`/`.webm`) and external embeds (`<iframe>`), never assuming all video URLs are third-party embeds.
+- **Metadata Auto-Fill:** When a user selects a local video file, read `HTMLVideoElement.onloadedmetadata` to auto-populate duration fields instead of forcing manual entry.
+- **Dark Mode Form Parity:** Audit every `<input>`, `<select>`, and `<textarea>` in admin/editor views for explicit dark-mode surface and text contrast (e.g., `dark:bg-slate-950 dark:text-white dark:border-slate-700`).
