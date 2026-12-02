@@ -122,6 +122,12 @@ Every feature or view must explicitly account for all 5 states:
 - **Choreographed Entrance & Scroll-Reveal:** Stagger hero copy (`110ms`, `230ms`, `340ms`) and grid cards (`4n+2..4`), and use an `IntersectionObserver` hook with a `data-motion-seen` attribute so newly scrolled cards reveal once without re-triggering. Animate only GPU-composited `transform` and `opacity` properties.
 - **Media Upload & Preview UX:** When supporting file uploads (images/videos), pair URL inputs with direct file-picker buttons, per-field loading spinners, inline previews (supporting both `<video controls>` for uploaded files and `<iframe>` for embeds), and `onloadedmetadata` auto-extraction for media duration.
 
+### 5.1 Motion Reverse-Engineering & Frame-by-Frame Verification Loop
+When replicating or refining a reference animation (from a screen recording, GIF, or live URL), follow the deterministic **Capture → Spec → Rebuild → Diff** loop (distilled from `NiazMorshed2007/reanimate`):
+1. **Motion Spec Dissection:** Before writing animation code, tabulate every animated element's `trigger`, `start_ms`, `duration_ms`, `from -> to` properties, `easing` curve, and `stagger_ms`.
+2. **Stack-Native Rebuild:** Implement using the project's native motion stack (CSS keyframes, Framer Motion, GSAP, or Three.js/WebGL) without introducing redundant animation libraries.
+3. **Bounded Frame-Diff Verification (Max 2–3 Rounds):** Capture rendered output at a locked viewport and framerate; default to **motion-faithful** parity (trigger order, timing within `~80ms`, matching easing family), escalating to **pixel-faithful** (`<= 2%` frame diff) only when explicitly requested.
+
 ---
 
 ## 6. Accessibility (a11y) & Usability Hard Requirements
@@ -150,17 +156,23 @@ Before releasing or outputting frontend code, run through the following checklis
 | 8 | Responsive Integrity | Does it reflow cleanly across Mobile (375px), Tablet (768px), and Desktop (1280px)? | [ ] |
 
 ### 7.1 Bounded Visual Critique & Taste Audit Loop
-Inspired by structured frontend critique methodologies (`impeccable` and `taste-skill`), run an explicit post-implementation visual/DOM critique when building user-facing screens—while strictly preventing runaway token burn:
-- **Pass Cap (Hard Limit = 2–3 Passes):** Run at most **2 critique-and-fix passes** (3 only for flagship landing pages). Never loop indefinitely chasing subjective micro-tweaks.
-- **Concrete Defect Rubric:** Score only verifiable defects: typography hierarchy collisions, contrast failures (< 4.5:1 / < 3:1), inconsistent spacing rhythm, missing 5-state coverage, broken dark-mode controls, and layout overflow on `375px` / `768px` / `1280px`.
+Inspired by structured frontend critique methodologies (`impeccable`, `taste-skill`, and `heydamir/unslop`), run an explicit post-implementation visual/DOM critique when building user-facing screens—while strictly preventing runaway token burn:
+- **Pass Cap (Hard Limit = 2–3 Passes):** Run at most **2 ordered critique-and-fix passes** (`spacing & layout` → `typography & color` → `motion & states`; 3 passes only for flagship landing pages). Never loop indefinitely chasing subjective micro-tweaks.
+- **Concrete Defect Rubric:** Score only verifiable defects: AI clichés (purple-glow text, uniform card soup, generic gradients), typography hierarchy collisions, contrast failures (< 4.5:1 / < 3:1), inconsistent spacing rhythm, missing 5-state coverage, broken dark-mode controls, and layout overflow on `375px` / `768px` / `1280px`.
 - **Independent Verification:** Pair rule-based self-checks with real browser inspection (rendered layout, hover/focus states, console zero-error check) rather than grading solely against the same prompt's rules.
 
 ### 7.2 Project `DESIGN.md` Contract & Curated Reference Stack
-- **Upfront `DESIGN.md`:** For multi-screen apps or bespoke landing pages, create or load a concise project `DESIGN.md` (brand archetype, 3-tier color/type tokens, spacing rhythm, motion rules, banned patterns) before generating components so all screens stay visually coherent.
+- **Upfront `DESIGN.md`:** For multi-screen apps or bespoke landing pages, create or load a concise project `DESIGN.md` (brand archetype, domain-matched 3-tier color/type tokens, spacing rhythm, motion rules, banned patterns) before generating components so all screens stay visually coherent.
+- **Brand Mark & Icon Discipline:** When creating logos or app icons, follow geometric SVG construction with optical balance and export full favicon/app-icon suites (`kaankiziltug/logo-design-skill` methodology) rather than shipping raw raster AI blobs.
 - **Curated Reference & Component Ecosystems (Tool-Agnostic):**
-  - **Agent-Ready Design Systems:** `meta/astryx` (150+ accessible React components + CLI), `shadcn/ui`.
-  - **Bespoke Components & Motion:** `21st.dev`, `Motion Primitives`, `Aceternity UI`, `Magic UI`, `Anime.js`, `mapcn`.
+  - **Agent-Ready Design Systems & Databases:** `meta/astryx` (150+ accessible React components + CLI), `shadcn/ui`, `nextlevelbuilder/ui-ux-pro-max-skill` (domain palettes & font pairings).
+  - **Bespoke Components & Motion:** `21st.dev`, `Motion Primitives`, `Aceternity UI`, `Magic UI`, `Anime.js`, `mapcn`, `patch-gg/pixelfx` (retro pixel effects).
   - **Design Inspiration & Tokens:** `Component Gallery`, `Refero Styles`, `Minimal Gallery`, `Uiverse`.
+
+### 7.3 Post-Hydration Reference Inspection Protocol
+When studying a live reference URL to build an inspired layout or migrate an owned site (distilled from `JCodesMore/ai-website-cloner-template`):
+- **Inspect Post-Hydration DOM, Never Raw HTML:** Capture layout grids, computed typography/color tokens, and responsive breakpoints from the live rendered browser DOM after JavaScript hydration.
+- **Original Assets & IP Hygiene:** Reconstruct using clean semantic tokens (`DESIGN.md`) and original brand copy/media; never copy proprietary logos, trademarks, or copyrighted content verbatim.
 
 ---
 
