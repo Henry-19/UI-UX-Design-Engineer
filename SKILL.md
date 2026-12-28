@@ -1,9 +1,6 @@
 ---
 name: ui-ux-design-engineer
-description: >-
-  Guides production-grade, accessible UI/UX: 3-tier design tokens, 5 screen states,
-  WCAG 2.1 AA, and refined motion. Use when designing or implementing any UI/UX
-  surface, landing page, or design system.
+description: Guides bespoke, accessible UI/UX with 3-tier tokens, 5 screen states, WCAG AA, and refined motion. Use when designing UIs, landing pages, or design systems.
 license: MIT
 compatibility: React, Next.js, Vue, Astro, Tailwind CSS, vanilla CSS custom properties
 metadata:
