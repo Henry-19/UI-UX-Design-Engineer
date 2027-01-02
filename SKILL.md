@@ -25,7 +25,8 @@ Follow `references/shared/git-policy.md` for commits. See [design-token-recipes.
 
 ## Core Process
 
-1. **Identity, `DESIGN.md` & Anti-Slop Layout:** Lock brand archetype, 3-tier tokens (`Primitive -> Semantic -> Component`), `60-30-10` color distribution, and `4pt/8pt` spacing rhythm in `DESIGN.md` before coding components. Prefer editorial split heroes (`1fr 47%`) over centered gradient templates.
+1. **Identity, `DESIGN.md` & Anti-Slop Layout:** Lock brand archetype, 3-tier tokens (`Primitive -> Semantic -> Component`), the **2-3-1-4 discipline** (`2` fonts, `3` colors `60-30-10`, `1` primary button style, `4` macro-blocks), and `4pt/8pt` spacing rhythm in `DESIGN.md` before coding. Prefer editorial split heroes (`1fr 47%`) over centered gradient templates.
+   - **Dashboard Rescue (`unslop-dashboard` + Owner Bar):** Eliminate vibecoded card soup and rainbow KPI tiles; keep calm visual hierarchy, resizable wide tables for operational/ERP views, strict print isolation (`@media print`), and **never self-render synthetic visuals** when real/harvested assets exist.
 2. **Mandatory 5 Screen States:** Every view MUST implement **Ideal**, **Loading** (geometric skeletons), **Empty** (graphic + explanation + CTA), **Error** (human copy + retry), and **Partial/Degraded** states.
 3. **Interaction Physics & GPU Motion:**
    - Never use `linear` easing for spatial movement; stagger sibling entrances by `50–150ms` (`100–250ms ease-out` micro-transitions; `200ms` / `300–800ms cubic-bezier(0.16, 1, 0.3, 1)` transforms/modals, capping utility modals at `300ms`).
